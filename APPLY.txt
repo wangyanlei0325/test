@@ -1,0 +1,46 @@
+v1.19.7 增量补丁 应用说明
+================================
+
+适用：已经装过 v1.x（含 v1.19.6）的 WebAutoTest 文件夹。只替换 3 个文件，不涉及安装、不写注册表。
+
+一、操作步骤
+--------------------------------
+1. 先关掉正在运行的 WebAutoTest。
+2. 把本压缩包里的三个文件，按下面位置覆盖到你的 WebAutoTest 文件夹里：
+
+   本包路径                          目标位置
+   --------------------------------  ------------------------------------------
+   WebAutoTest.exe                   WebAutoTest\WebAutoTest.exe
+   _internal\base_library.zip        WebAutoTest\_internal\base_library.zip
+   使用说明.txt                      WebAutoTest\使用说明.txt
+
+   注意：_internal 里的 base_library.zip 一定要覆盖，否则 exe 起不来。
+
+3. 双击 WebAutoTest.exe，标题栏应显示 v1.19.7。
+4. config.json、步骤草稿.json、月度凭证都不用动，本月不会重新问口令。
+
+二、校验（可选，但建议做一次）
+--------------------------------
+在 PowerShell 里进入 WebAutoTest 文件夹执行：
+
+   Get-FileHash WebAutoTest.exe -Algorithm SHA256
+   Get-FileHash _internal\base_library.zip -Algorithm SHA256
+   Get-FileHash 使用说明.txt -Algorithm SHA256
+
+应分别得到：
+
+   WebAutoTest.exe             FD0D524D1BD7E6397D128BD2018FF1684E768302BFD427FBC2036968D3683ED7
+   _internal\base_library.zip  04F616FFCA3BD77F5BD96092516A639539D01D725A0062753CD2612B88479061
+   使用说明.txt                232EA881C4D40247C822A19D68FDE8E3FE903BD5B0C9CC14138FC829ED61AE97
+
+三、这版改了什么（摘要，详见「v1.19.7更新说明.txt」）
+--------------------------------
+1. 按钮上第一个值重复（202610, 202610, 202605 / 1000100001, 1000100001, ...）已修。
+2. 根因：以前是「手写 option.selected 之后又调 selectpicker('refresh')」，
+   而 refresh 会把面板项和按钮文字再 append 一遍。
+3. 现在改用官方 selectpicker('val', [...])，最后再检查一次按钮文字，发现重复就重写。
+4. 已在 dev_tests 里用真 bootstrap-select 1.14 复现并做成回归（v123，6 组全过）。
+
+四、回滚
+--------------------------------
+把上一版（v1.19.6 补丁）里的同样三个文件覆盖回去即可。
